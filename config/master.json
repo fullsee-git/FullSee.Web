@@ -1,0 +1,8 @@
+{
+  // Inspector 를 기다리는 주소. 다른 PC 의 Inspector 를 받으려면 이 PC 의 장비망 IP 로 바꾼다.
+  "address": "127.0.0.1",
+  "port": 47800,
+  // 1~8
+  "inspectorCount": 2,
+  "webWidthMm": 820
+}

@@ -1,0 +1,37 @@
+<UserControl x:Class="FullSee.Web.Controls.TitleBar" x:Name="Bar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:FullSee.Controls;assembly=FullSee.Controls">
+    <UserControl.Resources>
+        <ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Theme.xaml" /></ResourceDictionary.MergedDictionaries></ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel>
+        <Border Height="2" Background="{StaticResource PrimaryBrush}" />
+        <DockPanel Height="34" Background="{StaticResource TitleBrush}">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Style="{StaticResource CaptionButton}" Tag="{StaticResource MinimizeIcon}" ToolTip="{controls:T '최소화'}" Command="{x:Static SystemCommands.MinimizeWindowCommand}" />
+                <Button Command="{x:Static SystemCommands.MaximizeWindowCommand}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+                            <Setter Property="Tag" Value="{StaticResource MaximizeIcon}" />
+                            <Setter Property="ToolTip" Value="{controls:T '최대화'}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                                    <Setter Property="Tag" Value="{StaticResource RestoreIcon}" />
+                                    <Setter Property="ToolTip" Value="{controls:T '이전 크기로'}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button Style="{StaticResource CaptionButton}" Tag="{StaticResource CloseIcon}" ToolTip="{controls:T '종료'}" Command="{x:Static SystemCommands.CloseWindowCommand}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
+                <Path Data="{StaticResource LogoIcon}" Fill="{StaticResource PrimaryBrush}" Width="18" Height="18" Stretch="Uniform" />
+                <TextBlock Text="{Binding Title, ElementName=Bar}" Foreground="{StaticResource TextBrush}" FontSize="15" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center" />
+                <Border Width="1" Margin="14,3" Background="{StaticResource LineBrush}" />
+                <TextBlock Text="{Binding Detail, ElementName=Bar}" Foreground="{StaticResource TextBrush}" FontSize="13" VerticalAlignment="Center" />
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</UserControl>

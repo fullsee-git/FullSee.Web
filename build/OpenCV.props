@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- OpenCvDir 는 include 와 x64 폴더가 들어 있는 build 폴더. 환경 변수로도 지정할 수 있다. 옆에 FullSee 가 있으면 그쪽 것을 함께 쓴다. -->
+  <PropertyGroup>
+    <OpenCvVersion>4.12.0</OpenCvVersion>
+    <OpenCvDir Condition="'$(OpenCvDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\sdk\opencv\$(OpenCvVersion)\build\include')">$(MSBuildThisFileDirectory)..\sdk\opencv\$(OpenCvVersion)\build</OpenCvDir>
+    <OpenCvDir Condition="'$(OpenCvDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\FullSee\sdk\opencv\$(OpenCvVersion)\build\include')">$(MSBuildThisFileDirectory)..\..\FullSee\sdk\opencv\$(OpenCvVersion)\build</OpenCvDir>
+    <OpenCvLibName>opencv_world$(OpenCvVersion.Replace('.', ''))</OpenCvLibName>
+    <OpenCvLibName Condition="'$(Configuration)' == 'Debug' and '$(NativeDebug)' == 'true'">$(OpenCvLibName)d</OpenCvLibName>
+  </PropertyGroup>
+  <Target Name="CheckOpenCv" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(OpenCvDir)\include\opencv2\opencv.hpp')" Text="OpenCV $(OpenCvVersion)을 찾지 못했습니다. sdk\README.md 를 보고 sdk\opencv\$(OpenCvVersion) 에 넣거나 OpenCvDir 환경 변수를 지정하세요." />
+  </Target>
+</Project>

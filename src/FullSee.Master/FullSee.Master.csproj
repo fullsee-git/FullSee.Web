@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FullSee.Web.Controls\FullSee.Web.Controls.csproj" />
+    <ProjectReference Include="..\FullSee.Web.Network\FullSee.Web.Network.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <Using Include="FullSee.Localization" />
+    <Using Include="FullSee.Web" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\config\master.json" Link="config\master.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/FullSee.Master/FullSee.Master.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/FullSee.Inspector/FullSee.Inspector.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/FullSee.Web.Core/FullSee.Web.Core.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/FullSee.Web.Controls/FullSee.Web.Controls.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/FullSee.Web.Network/FullSee.Web.Network.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/FullSee.Web.Vision/FullSee.Web.Vision.vcxproj" Id="3d9a5c14-7e21-4b7f-a6c8-51e0b2f49d31" />
+    <Project Path="src/FullSee.Web.Vision.Cli/FullSee.Web.Vision.Cli.vcxproj" Id="8c41f0b9-2a6d-4e53-9f17-c3d8a05e7b42" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FullSee.Web.Tests/FullSee.Web.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+</Solution>

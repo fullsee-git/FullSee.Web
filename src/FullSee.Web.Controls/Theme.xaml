@@ -1,0 +1,49 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:web="clr-namespace:FullSee.Web.Controls">
+    <!-- 색과 기본 컨트롤 모양은 FullSee 의 것을 그대로 쓴다. 여기에는 색 값을 적지 않는다. -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/FullSee.Controls;component/Themes/Window.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
+    <web:GrayImageConverter x:Key="GrayImage" />
+
+    <!-- 최대화하면 Windows 가 창 가장자리를 화면 밖으로 내보내므로 그만큼 안쪽에 그린다. -->
+    <Style x:Key="WindowRoot" TargetType="DockPanel">
+        <Setter Property="TextElement.Foreground" Value="{StaticResource TextBrush}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                <Setter Property="Margin" Value="7" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="StopButton" TargetType="Button" BasedOn="{StaticResource ToolButton}">
+        <Setter Property="Background" Value="{StaticResource StopBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+    </Style>
+    <Style x:Key="Panel" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="12,8" />
+    </Style>
+    <Style x:Key="Caption" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="{StaticResource SubTextBrush}" />
+    </Style>
+    <Style x:Key="BigValue" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <!-- Tag 에 InspectorCondition 을 넣는다. -->
+    <Style x:Key="ConditionText" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource SubTextBrush}" />
+        <Style.Triggers>
+            <Trigger Property="Tag" Value="{x:Static web:Condition.Good}"><Setter Property="Foreground" Value="{StaticResource OkBrush}" /></Trigger>
+            <Trigger Property="Tag" Value="{x:Static web:Condition.Warning}"><Setter Property="Foreground" Value="{StaticResource WarningBrush}" /></Trigger>
+            <Trigger Property="Tag" Value="{x:Static web:Condition.Bad}"><Setter Property="Foreground" Value="{StaticResource NgBrush}" /></Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

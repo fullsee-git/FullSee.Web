@@ -1,0 +1,11 @@
+* text=auto
+*.nupkg binary
+*.dll binary
+*.lib binary
+*.png binary
+*.bmp binary
+*.onnx binary
+*.tif binary
+*.jpg binary
+*.ico binary
+*.pdf binary

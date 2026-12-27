@@ -1,0 +1,179 @@
+<Window x:Class="FullSee.Master.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:FullSee.Controls;assembly=FullSee.Controls"
+        xmlns:web="clr-namespace:FullSee.Web.Controls;assembly=FullSee.Web.Controls"
+        Title="FullSee Master" Width="1440" Height="900" MinWidth="1100" MinHeight="640" WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}" FontSize="12">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/FullSee.Web.Controls;component/Theme.xaml" /></ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="36" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Window.InputBindings>
+        <KeyBinding Key="F5" Command="{Binding StartCommand}" />
+        <KeyBinding Key="F6" Command="{Binding StopCommand}" />
+    </Window.InputBindings>
+    <DockPanel Style="{StaticResource WindowRoot}">
+        <web:TitleBar DockPanel.Dock="Top" Title="FullSee Master" Detail="{Binding SelectedLot.Lot.Name}" />
+
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource TitleBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0">
+            <DockPanel Height="28">
+                <TextBlock DockPanel.Dock="Right" Margin="12,0" VerticalAlignment="Center" Text="{Binding ConnectedCount, StringFormat={controls:T '연결된 Inspector {0}대'}}" />
+                <TextBlock Margin="12,0" VerticalAlignment="Center" Foreground="{StaticResource SubTextBrush}" Text="{Binding AddressText}" />
+            </DockPanel>
+        </Border>
+
+        <!-- 도구 모음 -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+            <DockPanel LastChildFill="False">
+                <Button x:Name="StartButton" Content="{controls:T '시작'}" ToolTip="F5" Style="{StaticResource ToolButton}" Command="{Binding StartCommand}" />
+                <Button x:Name="StopButton" Content="{controls:T '정지'}" ToolTip="F6" Style="{StaticResource StopButton}" Command="{Binding StopCommand}" />
+                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{controls:T '새 Lot 이름'}" Style="{StaticResource Caption}" />
+                    <TextBox x:Name="LotNameBox" Text="{Binding LotName, UpdateSourceTrigger=PropertyChanged}" Width="190" Padding="4,2" Margin="0,2,0,0" />
+                </StackPanel>
+                <StackPanel Margin="32,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{controls:T '검사 길이'}" Style="{StaticResource Caption}" />
+                    <TextBlock Text="{Binding LengthM, StringFormat={}{0:N1} m}" Style="{StaticResource BigValue}" MinWidth="90" />
+                </StackPanel>
+                <StackPanel Margin="24,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{controls:T '불량'}" Style="{StaticResource Caption}" />
+                    <TextBlock x:Name="DefectCountText" Text="{Binding DefectCount, StringFormat=N0}" Style="{StaticResource BigValue}" Foreground="{StaticResource NgBrush}" MinWidth="60" />
+                </StackPanel>
+                <StackPanel Margin="24,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{controls:T '어두움 / 밝음'}" Style="{StaticResource Caption}" />
+                    <TextBlock Style="{StaticResource BigValue}" MinWidth="90"><Run Text="{Binding DarkCount, Mode=OneWay, StringFormat=N0}" /><Run Text=" / " /><Run Text="{Binding BrightCount, Mode=OneWay, StringFormat=N0}" /></TextBlock>
+                </StackPanel>
+                <StackPanel Margin="24,0,0,0" VerticalAlignment="Center" ToolTip="{controls:T '모든 Inspector 의 검사하지 못한 길이를 더한 값'}">
+                    <TextBlock Text="{controls:T '검사하지 못한 길이'}" Style="{StaticResource Caption}" />
+                    <TextBlock Text="{Binding MissedM, StringFormat={}{0:N2} m}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource BigValue}">
+                                <Style.Triggers><DataTrigger Binding="{Binding HasMissed}" Value="True"><Setter Property="Foreground" Value="{StaticResource WarningBrush}" /></DataTrigger></Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <TextBlock Text="{controls:T '보는 구간'}" Style="{StaticResource Caption}" />
+                    <ComboBox ItemsSource="{Binding ViewLengths}" SelectedItem="{Binding SelectedViewLength}" Width="120" Margin="0,2,0,0">
+                        <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <TextBlock Text="{controls:T '보는 Lot'}" Style="{StaticResource Caption}" />
+                    <ComboBox ItemsSource="{Binding Lots}" SelectedItem="{Binding SelectedLot}" Width="190" Margin="0,2,0,0">
+                        <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Lot.Name}" /></DataTemplate></ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="500" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Panel}" Background="{StaticResource BackgroundBrush}" Padding="8">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="62,6,0,0">
+                        <Border Width="10" Height="10" Background="{StaticResource NgBrush}" /><TextBlock Text="{controls:T '불량'}" Margin="5,0,16,0" />
+                        <Border Width="10" Height="10" Background="{StaticResource WarningBrush}" /><TextBlock Text="{controls:T '검사하지 못한 구간'}" Margin="5,0,16,0" />
+                        <Border Width="10" Height="10" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" /><TextBlock Text="{controls:T '검사한 구간'}" Margin="5,0,16,0" />
+                        <TextBlock Text="{controls:T '불량을 누르면 자세히 볼 수 있습니다'}" Foreground="{StaticResource SubTextBrush}" />
+                    </StackPanel>
+                    <web:DefectMap x:Name="Map" Scene="{Binding Scene}" Selected="{Binding Selected}" />
+                </DockPanel>
+            </Border>
+
+            <DockPanel Grid.Column="2">
+                <!-- Inspector 상태 -->
+                <ItemsControl x:Name="InspectorList" DockPanel.Dock="Top" ItemsSource="{Binding Inspectors}" Focusable="False">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Panel}" Margin="0,0,4,4" Padding="10,6">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding StateText}" Style="{StaticResource ConditionText}" Tag="{Binding Condition}" />
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                    <TextBlock Style="{StaticResource Caption}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"><Run Text="{Binding Info.Status.PositionMm, Mode=OneWay, StringFormat={}{0:N0} mm}" /><Run Text="  ·  " /><Run Text="{Binding Info.Status.SpeedMPerMin, Mode=OneWay, StringFormat={}{0:N1} m/min}" /><Run Text="  ·  " /><Run Text="{Binding Info.Status.InspectMs, Mode=OneWay, StringFormat={}{0:N1} ms}" /></TextBlock>
+                                    <TextBlock Text="{Binding Problem}" Foreground="{StaticResource WarningBrush}" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock"><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed" /></Trigger></Style.Triggers></Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- 고른 불량 -->
+                <Border DockPanel.Dock="Bottom" Style="{StaticResource Panel}" Margin="0,4,4,0" Height="182">
+                    <Grid>
+                        <TextBlock Text="{controls:T '맵이나 목록에서 불량을 고르세요'}" Foreground="{StaticResource SubTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers><DataTrigger Binding="{Binding Selected}" Value="{x:Null}"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <DockPanel x:Name="DetailPanel" DataContext="{Binding Selected}">
+                            <DockPanel.Style>
+                                <Style TargetType="DockPanel"><Style.Triggers><DataTrigger Binding="{Binding}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers></Style>
+                            </DockPanel.Style>
+                            <Border Width="160" Height="160" Background="{StaticResource ImageBackBrush}">
+                                <Image Source="{Binding Defect.Image, Converter={StaticResource GrayImage}}" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                            </Border>
+                            <StackPanel Margin="16,0,0,0">
+                                <TextBlock Text="{Binding Defect.XMm, StringFormat={controls:T '폭 위치 {0:N2} mm'}}" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Defect.YMm, StringFormat={controls:T '길이 위치 {0:N2} mm'}}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,8" />
+                                <TextBlock Margin="0,2"><Run Text="{controls:T '크기'}" Foreground="{StaticResource SubTextBrush}" /><Run Text="  " /><Run Text="{Binding Defect.WidthMm, Mode=OneWay, StringFormat=N2}" /><Run Text=" x " /><Run Text="{Binding Defect.LengthMm, Mode=OneWay, StringFormat={}{0:N2} mm}" /></TextBlock>
+                                <TextBlock Margin="0,2"><Run Text="{controls:T '면적'}" Foreground="{StaticResource SubTextBrush}" /><Run Text="  " /><Run Text="{Binding Defect.AreaMm2, Mode=OneWay, StringFormat={}{0:N3} mm²}" /></TextBlock>
+                                <TextBlock Margin="0,2"><Run Text="{controls:T '밝기 차이'}" Foreground="{StaticResource SubTextBrush}" /><Run Text="  " /><Run Text="{Binding Defect.Contrast, Mode=OneWay}" /></TextBlock>
+                                <TextBlock Margin="0,2"><Run Text="Inspector" Foreground="{StaticResource SubTextBrush}" /><Run Text="  " /><Run Text="{Binding InspectorId, Mode=OneWay}" /></TextBlock>
+                            </StackPanel>
+                        </DockPanel>
+                    </Grid>
+                </Border>
+
+                <!-- 최근 불량 -->
+                <ListView x:Name="DefectList" ItemsSource="{Binding Recent}" SelectedItem="{Binding SelectedRow}" SelectionMode="Single" Margin="0,0,4,0"
+                          BorderThickness="1" VirtualizingPanel.VirtualizationMode="Recycling">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="{controls:T '길이 위치'}" Width="112" DisplayMemberBinding="{Binding Defect.YMm, StringFormat={}{0:N1} mm}" />
+                            <GridViewColumn Header="{controls:T '폭 위치'}" Width="88" DisplayMemberBinding="{Binding Defect.XMm, StringFormat={}{0:N1} mm}" />
+                            <GridViewColumn Header="{controls:T '종류'}" Width="62">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock>
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="{controls:T '어두움'}" />
+                                                    <Style.Triggers><DataTrigger Binding="{Binding Defect.Kind}" Value="Bright"><Setter Property="Text" Value="{controls:T '밝음'}" /></DataTrigger></Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{controls:T '폭'}" Width="66" DisplayMemberBinding="{Binding Defect.WidthMm, StringFormat=N2}" />
+                            <GridViewColumn Header="{controls:T '길이'}" Width="66" DisplayMemberBinding="{Binding Defect.LengthMm, StringFormat=N2}" />
+                            <GridViewColumn Header="{controls:T '번호'}" Width="48" DisplayMemberBinding="{Binding InspectorId}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Window>

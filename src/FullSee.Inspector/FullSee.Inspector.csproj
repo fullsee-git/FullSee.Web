@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FullSee.Web.Controls\FullSee.Web.Controls.csproj" />
+    <ProjectReference Include="..\FullSee.Web.Network\FullSee.Web.Network.csproj" />
+    <ProjectReference Include="..\FullSee.Web.Vision.Cli\FullSee.Web.Vision.Cli.vcxproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <Using Include="FullSee.Localization" />
+    <Using Include="FullSee.Web" />
+  </ItemGroup>
+  <Import Project="..\..\build\OpenCV.props" />
+  <ItemGroup>
+    <None Include="..\..\config\inspectors.json" Link="config\inspectors.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(OpenCvDir)\x64\vc16\bin\$(OpenCvLibName).dll" Link="$(OpenCvLibName).dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+</Project>

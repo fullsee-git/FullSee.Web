@@ -1,0 +1,13 @@
+<Project>
+  <!-- 모든 NuGet 버전은 여기서만 정한다. -->
+  <PropertyGroup>
+    <!-- FullSee 공통 라이브러리. g 뒤는 FullSee 의 커밋이다. tools/Update-FullSee.ps1 이 바꾼다. -->
+    <FullSeeVersion>0.2.0-g48c79ba</FullSeeVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="FullSee.Abstractions" Version="$(FullSeeVersion)" />
+    <PackageVersion Include="FullSee.Controls" Version="$(FullSeeVersion)" />
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+</Project>
